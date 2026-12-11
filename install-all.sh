@@ -84,7 +84,11 @@ for package in $PACKAGES; do
 done
 
 echo "Installing all 15 packages (including kmod-wireguard)..."
-opkg install $PACKAGES
+set --
+for package in $PACKAGES; do
+    set -- "$@" "./$package"
+done
+opkg install "$@"
 
 echo "Installation command completed."
 echo "Installed package status:"
